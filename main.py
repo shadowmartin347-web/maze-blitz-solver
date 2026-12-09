@@ -8,7 +8,7 @@ import sys, os
 _TR = bytes([1 if i == 35 else 0 for i in range(256)])  # '#' -> 1, else 0
 
 
-def _solve_maze(wall, W, n, s, e):
+def _solve_maze(wall, W, n, s, e, manhattan):
     ds = [-1] * n
     de = [-1] * n
     ds[s] = 0
@@ -21,6 +21,8 @@ def _solve_maze(wall, W, n, s, e):
     d_e = 0
     best = -1
     while is_ < len(fs) and ie < len(fe):
+        if best == manhattan:
+            break
         if best >= 0 and d_s + d_e > best:
             break
         if len(fs) - is_ <= len(fe) - ie:
@@ -159,7 +161,8 @@ def main():
             j = row.find(b'E')
             if j >= 0:
                 e = off + j
-        out.append(str(_solve_maze(wall, W, n, s, e)))
+        out.append(str(_solve_maze(wall, W, n, s, e,
+                                   abs(s // W - e // W) + abs(s % W - e % W))))
     res = ('\n'.join(out) + '\n').encode()
     if to_stdout:
         sys.stdout.buffer.write(res)

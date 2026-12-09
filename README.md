@@ -22,7 +22,9 @@ the smaller frontier first. A meeting candidate is recorded whenever
 an expansion step reaches a cell already visited by the other search;
 the answer is the minimum candidate found. The search stops once the
 sum of the two frontier depths exceeds the best candidate, which
-provably cannot hide a shorter path.
+provably cannot hide a shorter path; it also stops as soon as the
+best candidate equals the Manhattan distance between `S` and `E`,
+which no path can beat.
 
 Data structures (chosen for speed, per the reference program's notes):
 
